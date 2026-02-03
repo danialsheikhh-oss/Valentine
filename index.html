@@ -1,0 +1,133 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Azka 💌</title>
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: linear-gradient(135deg, #ffe3ec, #fff7e6);
+    }
+    .card{
+      width:min(520px, 92vw);
+      background:white;
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 12px 30px rgba(0,0,0,.12);
+      text-align:center;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size:30px;
+    }
+    p{
+      margin:0 0 20px;
+      opacity:.85;
+      line-height:1.5;
+    }
+    .buttons{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      margin-top:10px;
+    }
+    button{
+      border:0;
+      padding:14px 22px;
+      border-radius:14px;
+      font-size:16px;
+      cursor:pointer;
+      box-shadow:0 8px 18px rgba(0,0,0,.12);
+      transition: transform .15s ease;
+    }
+    button:active{
+      transform: scale(.96);
+    }
+    #yes{
+      background:#ff4d7d;
+      color:white;
+    }
+    #no{
+      background:#f1f1f1;
+      color:#333;
+    }
+    #message{
+      margin-top:22px;
+      font-size:18px;
+      font-weight:600;
+      min-height:28px;
+    }
+    .tiny{
+      margin-top:12px;
+      font-size:12px;
+      opacity:.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Hey Azka 💌</h1>
+    <p>
+      I know long distance isn’t easy, but somehow you still manage to make
+      everything feel lighter for me.
+    </p>
+
+    <h1>Will you be my Valentine? 🌹</h1>
+
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <div id="message"></div>
+    <div class="tiny">Choose wisely 😌</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+
+    noBtn.addEventListener("click", () => {
+      noBtn.textContent = "Sorry not allowed to click this, try again";
+      noBtn.style.background = "#ffd6df";
+      noBtn.style.color = "#a1002d";
+      message.textContent = "Nice try 😌";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      message.textContent = "Yessss 😭❤️ You just made my whole day, Azka.";
+      confetti();
+    });
+
+    function confetti(){
+      for(let i=0;i<70;i++){
+        const e=document.createElement("span");
+        e.textContent=["💖","✨","🌹","💘"][Math.floor(Math.random()*4)];
+        e.style.position="fixed";
+        e.style.left=Math.random()*100+"vw";
+        e.style.top="-10px";
+        e.style.fontSize=(14+Math.random()*16)+"px";
+        e.style.transition="top 1.6s linear, opacity 1.6s linear, transform 1.6s linear";
+        document.body.appendChild(e);
+        requestAnimationFrame(()=>{
+          e.style.top="110vh";
+          e.style.opacity="0";
+          e.style.transform="rotate("+(Math.random()*720)+"deg)";
+        });
+        setTimeout(()=>e.remove(),1700);
+      }
+    }
+  </script>
+
+</body>
+</html>
